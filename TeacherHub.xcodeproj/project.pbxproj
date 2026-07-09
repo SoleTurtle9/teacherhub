@@ -1,0 +1,131 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		ASSETBLD001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ASSETREF001 /* Assets.xcassets */; };
+		BLD001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE001 /* Models.swift */; };
+		BLD002 /* MoreViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE002 /* MoreViews.swift */; };
+		BLD003 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE003 /* RootView.swift */; };
+		BLD004 /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE004 /* Services.swift */; };
+		BLD005 /* SharedUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE005 /* SharedUI.swift */; };
+		BLD006 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE006 /* SidebarView.swift */; };
+		BLD007 /* TaskBankViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE007 /* TaskBankViews.swift */; };
+		BLD008 /* TeacherHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE008 /* TeacherHubApp.swift */; };
+		BLD009 /* TeacherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE009 /* TeacherStore.swift */; };
+		BLD010 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE010 /* Views.swift */; };
+		BLD011 /* WorkspaceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FILE011 /* WorkspaceViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		PRODUCT001 /* TeacherHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TeacherHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ASSETREF001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FILE001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		FILE002 /* MoreViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViews.swift; sourceTree = "<group>"; };
+		FILE003 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		FILE004 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		FILE005 /* SharedUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedUI.swift; sourceTree = "<group>"; };
+		FILE006 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		FILE007 /* TaskBankViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskBankViews.swift; sourceTree = "<group>"; };
+		FILE008 /* TeacherHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherHubApp.swift; sourceTree = "<group>"; };
+		FILE009 /* TeacherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherStore.swift; sourceTree = "<group>"; };
+		FILE010 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		FILE011 /* WorkspaceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceViews.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FRAME001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GRP001 = {isa = PBXGroup; children = (GRP002 /* TeacherHub */, GRP003 /* Products */,); sourceTree = "<group>";};
+		GRP003 /* Products */ = {isa = PBXGroup; children = (PRODUCT001 /* TeacherHub.app */); name = Products; sourceTree = "<group>";};
+		GRP002 /* TeacherHub */ = {isa = PBXGroup; children = (
+				ASSETREF001 /* Assets.xcassets */,
+				FILE001 /* Models.swift */,
+				FILE002 /* MoreViews.swift */,
+				FILE003 /* RootView.swift */,
+				FILE004 /* Services.swift */,
+				FILE005 /* SharedUI.swift */,
+				FILE006 /* SidebarView.swift */,
+				FILE007 /* TaskBankViews.swift */,
+				FILE008 /* TeacherHubApp.swift */,
+				FILE009 /* TeacherStore.swift */,
+				FILE010 /* Views.swift */,
+				FILE011 /* WorkspaceViews.swift */,
+		); path = TeacherHub; sourceTree = "<group>";};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TARGET001 /* TeacherHub */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CONFIGLIST002 /* Build configuration list for PBXNativeTarget "TeacherHub" */;
+			buildPhases = (SOURCES001 /* Sources */, FRAME001 /* Frameworks */, RES001 /* Resources */,);
+			buildRules = ();
+			dependencies = ();
+			name = TeacherHub;
+			productName = TeacherHub;
+			productReference = PRODUCT001 /* TeacherHub.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PROJ001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {TARGET001 = {CreatedOnToolsVersion = 16.0;};};};
+			buildConfigurationList = CONFIGLIST001 /* Build configuration list for PBXProject "TeacherHub" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (ru, en, Base);
+			mainGroup = GRP001;
+			productRefGroup = GRP003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (TARGET001 /* TeacherHub */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RES001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (ASSETBLD001 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SOURCES001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BLD001 /* Models.swift in Sources */,
+				BLD002 /* MoreViews.swift in Sources */,
+				BLD003 /* RootView.swift in Sources */,
+				BLD004 /* Services.swift in Sources */,
+				BLD005 /* SharedUI.swift in Sources */,
+				BLD006 /* SidebarView.swift in Sources */,
+				BLD007 /* TaskBankViews.swift in Sources */,
+				BLD008 /* TeacherHubApp.swift in Sources */,
+				BLD009 /* TeacherStore.swift in Sources */,
+				BLD010 /* Views.swift in Sources */,
+				BLD011 /* WorkspaceViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CFG001 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_DYNAMIC_NO_PIC = NO; GCC_OPTIMIZATION_LEVEL = 0; MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+		CFG002 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_COMPILATION_MODE = wholemodule;}; name = Release;};
+		CFG003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = TeacherHub; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education"; MACOSX_DEPLOYMENT_TARGET = 14.0; MARKETING_VERSION = 3.0.2; PRODUCT_BUNDLE_IDENTIFIER = com.serzhik.TeacherHub; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = macosx; SUPPORTED_PLATFORMS = macosx; SWIFT_VERSION = 5.0;}; name = Debug;};
+		CFG004 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = TeacherHub; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education"; MACOSX_DEPLOYMENT_TARGET = 14.0; MARKETING_VERSION = 3.0.2; PRODUCT_BUNDLE_IDENTIFIER = com.serzhik.TeacherHub; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = macosx; SUPPORTED_PLATFORMS = macosx; SWIFT_VERSION = 5.0;}; name = Release;};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CONFIGLIST001 /* Build configuration list for PBXProject "TeacherHub" */ = {isa = XCConfigurationList; buildConfigurations = (CFG001 /* Debug */, CFG002 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		CONFIGLIST002 /* Build configuration list for PBXNativeTarget "TeacherHub" */ = {isa = XCConfigurationList; buildConfigurations = (CFG003 /* Debug */, CFG004 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+/* End XCConfigurationList section */
+	};
+	rootObject = PROJ001 /* Project object */;
+}

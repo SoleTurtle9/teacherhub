@@ -1,0 +1,27 @@
+.DS_Store
+
+# Xcode user state
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+
+# Build artifacts
+build/
+DerivedData/
+DerivedDataRelease/
+*.xcarchive/
+*.ipa
+*.dSYM
+
+# Local packages and dependencies
+.build/
+Packages/
+
+# Release bundles
+*.zip
+
+# SwiftPM
+.swiftpm/
+
+# macOS
+*.swp
