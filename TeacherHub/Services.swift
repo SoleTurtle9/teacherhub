@@ -9,7 +9,7 @@ enum FIPIService {
     static let methodical = "https://fipi.ru/metodicheskaya-kopilka"
 
     static func open(_ urlString: String) {
-        guard let url = URL(string: urlString) else { return }
+        guard let url = safeWebURL(from: urlString) else { return }
         NSWorkspace.shared.open(url)
     }
 
@@ -19,13 +19,56 @@ enum FIPIService {
     }
 }
 
+private func safeWebURL(from string: String) -> URL? {
+    guard
+        let components = URLComponents(string: string),
+        let scheme = components.scheme?.lowercased(),
+        ["https", "http"].contains(scheme),
+        components.host != nil,
+        components.user == nil,
+        components.password == nil
+    else { return nil }
+    return components.url
+}
+
+enum OllamaEndpoint {
+    private static let loopbackHosts: Set<String> = ["localhost", "127.0.0.1", "::1"]
+
+    static func url(baseURL: String, apiPath: String) throws -> URL {
+        guard var components = URLComponents(string: baseURL.trimmingCharacters(in: .whitespacesAndNewlines)),
+              let scheme = components.scheme?.lowercased(),
+              let host = components.host?.lowercased(),
+              components.user == nil,
+              components.password == nil,
+              components.query == nil,
+              components.fragment == nil,
+              components.path.isEmpty || components.path == "/"
+        else {
+            throw TeacherHubError.message("Некорректный адрес Ollama")
+        }
+
+        let isLoopback = loopbackHosts.contains(host)
+        guard scheme == "https" || (scheme == "http" && isLoopback) else {
+            throw TeacherHubError.message("Удалённый Ollama должен использовать HTTPS. HTTP разрешён только для localhost.")
+        }
+
+        components.path = apiPath
+        guard let url = components.url else {
+            throw TeacherHubError.message("Некорректный адрес Ollama")
+        }
+        return url
+    }
+}
+
 enum ExternalLinks {
     static func openMAX() {
-        NSWorkspace.shared.open(URL(string: "https://web.max.ru")!)
+        guard let url = safeWebURL(from: "https://web.max.ru") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     static func openJournal() {
-        NSWorkspace.shared.open(URL(string: "https://authedu.mosreg.ru/50")!)
+        guard let url = safeWebURL(from: "https://authedu.mosreg.ru/50") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     static func openOnlineJournal() {

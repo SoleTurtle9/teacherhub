@@ -264,12 +264,17 @@ final class TeacherStore: ObservableObject {
     }
 
     func checkAIAvailability(completion: @escaping (Bool, String) -> Void) {
-        guard let url = URL(string: "\(ollamaURL)/api/tags") else {
-            completion(false, "Некорректный адрес Ollama")
+        let url: URL
+        do {
+            url = try OllamaEndpoint.url(baseURL: ollamaURL, apiPath: "/api/tags")
+        } catch {
+            completion(false, error.localizedDescription)
             return
         }
 
-        URLSession.shared.dataTask(with: url) { _, response, error in
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.httpMethod = "GET"
+        URLSession.shared.dataTask(with: request) { _, response, error in
             DispatchQueue.main.async {
                 if let error {
                     completion(false, "Ollama не отвечает: \(error.localizedDescription)")
@@ -358,29 +363,47 @@ final class TeacherStore: ObservableObject {
     }
 
     func askOllama(prompt: String, context: String, completion: @escaping (Result<String, Error>) -> Void) {
-        guard let url = URL(string: "\(ollamaURL)/api/generate") else {
-            completion(.failure(TeacherHubError.message("Некорректный адрес Ollama")))
+        let url: URL
+        do {
+            url = try OllamaEndpoint.url(baseURL: ollamaURL, apiPath: "/api/generate")
+        } catch {
+            completion(.failure(error))
             return
         }
 
-        var request = URLRequest(url: url)
+        let trimmedModel = ollamaModel.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedModel.isEmpty, trimmedModel.count <= 200 else {
+            completion(.failure(TeacherHubError.message("Некорректное имя модели Ollama")))
+            return
+        }
+
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 120)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let fullPrompt = context.isEmpty ? prompt : "Контекст TeacherHub:\n\(context)\n\nЗапрос учителя:\n\(prompt)"
+        guard fullPrompt.utf8.count <= 1_000_000 else {
+            completion(.failure(TeacherHubError.message("Запрос и контекст слишком большие")))
+            return
+        }
         request.httpBody = try? JSONSerialization.data(withJSONObject: [
-            "model": ollamaModel,
+            "model": trimmedModel,
             "prompt": fullPrompt,
             "stream": false
         ])
 
-        URLSession.shared.dataTask(with: request) { data, _, error in
+        URLSession.shared.dataTask(with: request) { data, response, error in
             DispatchQueue.main.async {
                 if let error {
                     completion(.failure(error))
                     return
                 }
+                guard let http = response as? HTTPURLResponse,
+                      (200...299).contains(http.statusCode) else {
+                    completion(.failure(TeacherHubError.message("Ollama вернул ошибку HTTP")))
+                    return
+                }
                 guard
-                    let data,
+                    let data, data.count <= 10_000_000,
                     let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                     let response = object["response"] as? String
                 else {
