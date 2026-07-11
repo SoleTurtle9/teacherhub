@@ -25,3 +25,8 @@ Packages/
 
 # macOS
 *.swp
+
+# Local TeacherHub data and release bundle
+TeacherHub.app/
+*.teacherhub
+gitleaks-report.*
